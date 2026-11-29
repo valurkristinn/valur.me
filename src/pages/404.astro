@@ -1,0 +1,113 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout>
+  <h1>404</h1>
+  <p>Það lítur út fyrir að þessi síða sé ekki til</p>
+  <p>prófaðu að smella á þennan kassa</p>
+
+  <div id="cube"></div>
+</Layout>
+
+<style>
+  #cube {
+    width: 50px;
+    height: 50px;
+    background-color: var(--color-main);
+  }
+</style>
+
+<script>
+  const init = () => {
+    const cube = document.getElementById("cube");
+    if (!cube) return;
+
+    const fps = 60;
+    const interval = 1000 / fps;
+    const g = 9.8;
+    const size = 50;
+
+    let x_mouse = 0;
+    let y_mouse = 0;
+
+    let x_min = 0,
+      x_max = 0,
+      y_min = 0,
+      y_max = 0;
+
+    let vy = 0;
+    let vx = 0;
+
+    let dy = 0;
+    let dx = 0;
+
+    let isDragging = false;
+
+    document.addEventListener("mousemove", (e) => {
+      x_mouse = e.clientX;
+      y_mouse = e.clientY;
+    });
+
+    const updateBounds = () => {
+      const r = cube.getBoundingClientRect();
+      x_min = -(r.left - dx);
+      y_min = -(r.top - dy);
+      x_max = window.innerWidth - (r.right - dx);
+      y_max = window.innerHeight - (r.bottom - dy);
+    };
+
+    updateBounds();
+    window.addEventListener("resize", updateBounds);
+
+    cube.addEventListener("mousedown", (e) => {
+      e.preventDefault();
+      isDragging = true;
+      document.addEventListener(
+        "mouseup",
+        () => {
+          isDragging = false;
+        },
+        { once: true },
+      );
+    });
+
+    const cycle = () => {
+      if (isDragging) {
+        const cx = -x_min + dx + size / 2;
+        const cy = -y_min + dy + size / 2;
+
+        vx = (x_mouse - cx) * 0.3;
+        vy = (y_mouse - cy) * 0.3;
+      }
+
+      vy += g / fps;
+
+      vx *= 0.995;
+      vy *= 0.995;
+
+      dx += vx;
+      dy += vy;
+
+      if (dx <= x_min || dx >= x_max) vx = -0.1 * vx;
+      if (dy <= y_min || dy >= y_max) vy = -0.1 * vy;
+
+      if (dy >= y_max) vx = 0.96 * vx;
+
+      dx = Math.min(x_max, Math.max(x_min, dx));
+      dy = Math.min(y_max, Math.max(y_min, dy));
+
+      cube.style.transform = `translate(${dx}px, ${dy}px)`;
+    };
+
+    cube.addEventListener(
+      "click",
+      () => {
+        setInterval(cycle, interval);
+      },
+      { once: true },
+    );
+  };
+
+  init();
+</script>
