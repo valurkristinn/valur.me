@@ -2,10 +2,10 @@
   --color-bg: white;
   --color-main: black;
   --color-sub: #6e6e6e;
-  --color-accent: #444444;
+  --color-accent: #0000ee;
   --color-accent-light: color-mix(
     in srgb,
-    var(--color-accent) 20%,
+    var(--color-accent) 10%,
     var(--color-bg)
   );
   --space-tiny: 0.25rem;
@@ -21,7 +21,7 @@ html {
 
 body {
   box-sizing: border-box;
-  max-width: 46rem;
+  max-width: 38rem;
   margin: 0 auto 15vh;
   padding: 0 var(--space);
   color: var(--color-main);
@@ -41,10 +41,6 @@ h3 {
 
 a {
   color: var(--color-accent);
-}
-
-a:hover {
-  text-decoration: underline;
 }
 
 p {

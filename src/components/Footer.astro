@@ -1,23 +1,22 @@
 <footer>
   <p>
-    <a href="https://github.com/valurkristinn">github</a>
-    <a href="https://www.linkedin.com/in/valurkristinn/">linkedin</a>
+    <span>
+      <a href="https://github.com/valurkristinn">github</a>
+      <a href="https://www.linkedin.com/in/valurkristinn/">linkedin</a>
+    </span>
     <a href="mailto:valur@valur.me">valur@valur.me</a>
   </p>
 </footer>
 
 <style>
   p {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-lg);
   }
 
-  a {
-    min-width: fit-content;
-  }
-
-  a:last-child {
-    grid-column: 4 / span 2;
-    text-align: right;
+  span {
+    display: flex;
+    gap: var(--space-lg);
   }
 </style>
