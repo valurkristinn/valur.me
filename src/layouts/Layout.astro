@@ -19,7 +19,9 @@ const navItems = [
 
 let index = -1;
 
-navItems.forEach((navItem, i) => {
+const isNotFound = Astro.routePattern === "/404";
+
+if (!isNotFound) navItems.forEach((navItem, i) => {
   if (
     navItem.href === "/" ? pathname === "/" : pathname.startsWith(navItem.href)
   ) {

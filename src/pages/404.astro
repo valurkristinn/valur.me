@@ -3,18 +3,26 @@ import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout>
-  <h1>404</h1>
-  <p>Það lítur út fyrir að þessi síða sé ekki til</p>
-  <p>prófaðu að smella á þennan kassa</p>
+  <div class="container">
+    <h1>404</h1>
+    <p>Það lítur út fyrir að þessi síða sé ekki til</p>
+    <p>prófaðu að smella á þennan kassa</p>
+  </div>
 
   <div id="cube"></div>
 </Layout>
 
 <style>
   #cube {
-    width: 50px;
-    height: 50px;
+    width: 40px;
+    height: 40px;
     background-color: var(--color-main);
+  }
+
+  .container {
+    * {
+      width: fit-content;
+    }
   }
 </style>
 
@@ -22,32 +30,45 @@ import Layout from "../layouts/Layout.astro";
   const init = () => {
     const cube = document.getElementById("cube");
     if (!cube) return;
+    const boxes = [...document.querySelectorAll("a, p, h1")].filter(
+      (el) => el.children.length === 0,
+    );
 
+    // constants
     const fps = 60;
     const interval = 1000 / fps;
     const g = 9.8;
-    const size = 50;
+    const friction = 0.96;
+    const damping = 0.995;
+    const bounce = -0.16;
+    const pull = 0.2;
+    const maxStep = 5;
+    const size = 40;
 
-    let x_mouse = 0;
-    let y_mouse = 0;
-
+    // state
+    let x_mouse = 0,
+      y_mouse = 0;
     let x_min = 0,
       x_max = 0,
       y_min = 0,
       y_max = 0;
+    let vx = 0,
+      vy = 0;
+    let dx = 0,
+      dy = 0;
+    let isDragging = true;
+    let touching = false;
 
-    let vy = 0;
-    let vx = 0;
+    const clamp = (v: number, min: number, max: number) =>
+      Math.min(max, Math.max(min, v));
 
-    let dy = 0;
-    let dx = 0;
-
-    let isDragging = false;
-
-    document.addEventListener("mousemove", (e) => {
-      x_mouse = e.clientX;
-      y_mouse = e.clientY;
-    });
+    const resolve = (
+      pos: number,
+      step: number,
+      near: number,
+      far: number,
+      min: number,
+    ) => (isDragging ? (step > 0 ? near - size + min : far + min) : pos - step);
 
     const updateBounds = () => {
       const r = cube.getBoundingClientRect();
@@ -57,56 +78,86 @@ import Layout from "../layouts/Layout.astro";
       y_max = window.innerHeight - (r.bottom - dy);
     };
 
-    updateBounds();
+    const bounceOff = (box: DOMRect, sx: number, sy: number) => {
+      const hits = (x: number, y: number) =>
+        -x_min + x + size > box.left &&
+        -x_min + x < box.right &&
+        -y_min + y + size > box.top &&
+        -y_min + y < box.bottom;
+
+      if (!hits(dx, dy)) return;
+      touching = true;
+      const rebound = isDragging ? 0 : bounce;
+
+      if (hits(dx, dy - sy)) {
+        dx = resolve(dx, sx, box.left, box.right, x_min);
+        vx *= rebound;
+      }
+
+      if (hits(dx, dy)) {
+        dy = resolve(dy, sy, box.top, box.bottom, y_min);
+        vy *= rebound;
+        if (sy > 0) vx *= friction;
+      }
+    };
+
+    const trackMouse = (e: MouseEvent) => {
+      x_mouse = e.clientX;
+      y_mouse = e.clientY;
+    };
+
+    document.addEventListener("mousemove", trackMouse);
+    document.addEventListener("mousedown", trackMouse);
+
     window.addEventListener("resize", updateBounds);
 
     cube.addEventListener("mousedown", (e) => {
       e.preventDefault();
       isDragging = true;
-      document.addEventListener(
-        "mouseup",
-        () => {
-          isDragging = false;
-        },
-        { once: true },
-      );
+    });
+
+    document.addEventListener("mouseup", () => {
+      isDragging = false;
+      if (touching) vx = vy = 0;
+    });
+
+    cube.addEventListener("mousedown", () => setInterval(cycle, interval), {
+      once: true,
     });
 
     const cycle = () => {
+      touching = false;
       if (isDragging) {
         const cx = -x_min + dx + size / 2;
         const cy = -y_min + dy + size / 2;
-
-        vx = (x_mouse - cx) * 0.3;
-        vy = (y_mouse - cy) * 0.3;
+        vx = (x_mouse - cx) * pull;
+        vy = (y_mouse - cy) * pull;
       }
 
       vy += g / fps;
+      vx *= damping;
+      vy *= damping;
 
-      vx *= 0.995;
-      vy *= 0.995;
+      const steps = Math.ceil(Math.max(Math.abs(vx), Math.abs(vy)) / maxStep);
+      for (let i = 0; i < steps; i++) {
+        const sx = vx / steps;
+        const sy = vy / steps;
+        dx += sx;
+        dy += sy;
+        boxes.forEach((el) => bounceOff(el.getBoundingClientRect(), sx, sy));
+      }
 
-      dx += vx;
-      dy += vy;
+      if (dx <= x_min || dx >= x_max) vx *= bounce;
+      if (dy <= y_min || dy >= y_max) vy *= bounce;
+      if (dy >= y_max) vx *= friction;
 
-      if (dx <= x_min || dx >= x_max) vx = -0.1 * vx;
-      if (dy <= y_min || dy >= y_max) vy = -0.1 * vy;
-
-      if (dy >= y_max) vx = 0.96 * vx;
-
-      dx = Math.min(x_max, Math.max(x_min, dx));
-      dy = Math.min(y_max, Math.max(y_min, dy));
+      dx = clamp(dx, x_min, x_max);
+      dy = clamp(dy, y_min, y_max);
 
       cube.style.transform = `translate(${dx}px, ${dy}px)`;
     };
 
-    cube.addEventListener(
-      "click",
-      () => {
-        setInterval(cycle, interval);
-      },
-      { once: true },
-    );
+    updateBounds();
   };
 
   init();
