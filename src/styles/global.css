@@ -15,18 +15,6 @@
   --media-height: 500px;
 }
 
-:root[data-dark] {
-  --color-bg: #1e1e1e;
-  --color-main: #e1e1e1;
-  --color-sub: #949494;
-  --color-accent: #9db0dc;
-}
-
-spacer {
-  display: block;
-  height: var(--space-lg);
-}
-
 html {
   scrollbar-gutter: stable;
 }

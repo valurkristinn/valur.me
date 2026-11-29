@@ -1,26 +1,5 @@
 ---
-const pathname = new URL(Astro.request.url).pathname;
-
-const posts = Object.values(import.meta.glob("../pages/posts/*.md"));
-
-const navItems = [
-  { name: "heim", href: "/" },
-  { name: "nánar um mig", href: "/details/" },
-  { name: "verkefni", href: "/projects/" },
-  { name: "tæki og tól", href: "/tools/" },
-  ...(posts.length > 0 ? [{ name: "Færslur", href: "/posts/" }] : []),
-  // { name: "Uppfærslusaga", href: "/changelog/" },
-];
-
-let index = -1;
-
-navItems.forEach((navItem, i) => {
-  if (
-    navItem.href === "/" ? pathname === "/" : pathname.startsWith(navItem.href)
-  ) {
-    index = i;
-  }
-});
+const { navItems, index } = Astro.props;
 ---
 
 <nav>

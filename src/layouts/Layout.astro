@@ -3,24 +3,46 @@ import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 
 import "../styles/global.css";
+
+const pathname = new URL(Astro.request.url).pathname;
+
+const posts = Object.values(import.meta.glob("../pages/posts/*.md"));
+
+const navItems = [
+  { name: "heim", href: "/" },
+  { name: "nánar um mig", href: "/details/" },
+  { name: "verkefni", href: "/projects/" },
+  { name: "tæki og tól", href: "/tools/" },
+  ...(posts.length > 0 ? [{ name: "færslur", href: "/posts/" }] : []),
+  // { name: "Uppfærslusaga", href: "/changelog/" },
+];
+
+let index = -1;
+
+navItems.forEach((navItem, i) => {
+  if (
+    navItem.href === "/" ? pathname === "/" : pathname.startsWith(navItem.href)
+  ) {
+    index = i;
+  }
+});
+
+const title = index > 0 ? navItems[index].name : "valur";
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="is">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
-    <title>valur</title>
-    <script is:inline>
-      if (localStorage.dark) document.documentElement.toggleAttribute("data-dark");
-    </script>
+    <title>{title}</title>
   </head>
   <body>
     <header>
-      <Nav />
+      <Nav navItems={navItems} index={index} />
     </header>
 
     <main>

@@ -1,6 +1,10 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import PostsSection from "../components/sections/PostsSection.astro"
+
+const posts = Object.values(import.meta.glob("./posts/*.md"));
+
+if (posts.length === 0) return Astro.redirect("/");
 ---
 
 <Layout>

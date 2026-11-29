@@ -5,14 +5,14 @@
       "company": "Tensio",
       "period": "Desember 2025",
       "description": [
-        "Hannaði og forritaði einn nýja vefsíðu frá grunni fyrir fyrirtækið, sjá má síðunna á tensio.is",
-        "Notað var Typescript, NextJS og Contentful, vefsíðan var hönnuð í figma áður en hún var útfærð"
+        "Hannaði og forritaði einn nýja vefsíðu frá grunni fyrir fyrirtækið, sjá má síðuna á tensio.is",
+        "Notað var TypeScript, Next.js og Contentful, vefsíðan var hönnuð í Figma áður en hún var útfærð"
       ]
     },
     {
       "title": "Aðstoðarkennari",
       "company": "Háskóli Íslands",
-      "period": "2025 - 2026",
+      "period": "2025-2026",
       "description": [
         "Kenndi dæmatíma í hverri viku og sá um yfirferð verkefna, hlutaprófa og lokaprófa",
         "Kenndi Tölvunarfræði 1 og Viðmótsforritun"
@@ -21,7 +21,7 @@
     {
       "title": "Aðalþjálfari",
       "company": "Þórshamar",
-      "period": "2021 - Núverandi",
+      "period": "2021-Núverandi",
       "description": [
         "Skipulegg og kenni karatetíma fyrir karate-iðkendur, fullorðna og börn, yfirþjálfari byrjendaflokks fullorðinna.",
         "Byrjaði sem aukaþjálfari 2019"
@@ -30,16 +30,16 @@
     {
       "title": "Varaformaður stjórnar",
       "company": "Þórshamar",
-      "period": "2024 - Núverandi",
+      "period": "2024-Núverandi",
       "description": [
-        "Hef setið í stjórn félagsins sem meðstjórnandi síðan 2021 en er nú varaformaður, tek þátt í mánaðarlegum stjórnarfundum, stefnumótun, ákvörðunum er varðar fjárhag o.fl.."
+        "Hef setið í stjórn félagsins sem meðstjórnandi síðan 2021 en er nú varaformaður, tek þátt í mánaðarlegum stjórnarfundum, stefnumótun, ákvörðunum er varðar fjárhag o.fl."
       ]
     },
 
     {
       "title": "Móttökustarfsmaður",
       "company": "Bláa lónið",
-      "period": "2023 - 2026",
+      "period": "2023-2026",
       "description": [
         "Vann mest í móttökunni en þurfti að sinna alls kyns öðrum störfum inni á milli.",
         "Var í fullri vinnu sumar 2023 og 2024 hef annars verið starfsmaður á vaktasamningi."
@@ -47,10 +47,10 @@
     },
     {
       "title": "Starfsmaður í böðum",
-      "company": "Kerlingafjöll Highland Base",
+      "company": "Kerlingarfjöll Highland Base",
       "period": "Sumar 2025",
       "description": [
-        "Bar ábyrgð á náttúruböðunum við hótelið, vann þ.a.m. sem lífvörður, barþjónn og hélt böðunum hreinum, einnig aðstoðaði ég aðrar deildir t.d. við að þjóna og ræstingar"
+        "Bar ábyrgð á náttúruböðunum við hótelið, vann þ.á m. sem lífvörður, barþjónn og hélt böðunum hreinum, einnig aðstoðaði ég aðrar deildir t.d. við að þjóna og ræstingar"
       ]
     },
     {
@@ -85,7 +85,7 @@
     },
     {
       "institution": "",
-      "degree": "Skyndhjálparnámskeið",
+      "degree": "Skyndihjálparnámskeið",
       "period": "2022, 2024"
     },
     {
