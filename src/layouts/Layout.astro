@@ -10,10 +10,10 @@ const posts = Object.values(import.meta.glob("../pages/posts/*.md"));
 
 const navItems = [
   { name: "heim", href: "/" },
-  { name: "nánar um mig", href: "/details/" },
-  { name: "verkefni", href: "/projects/" },
-  { name: "tæki og tól", href: "/tools/" },
-  ...(posts.length > 0 ? [{ name: "færslur", href: "/posts/" }] : []),
+  { name: "nánar um mig", href: "/details" },
+  { name: "verkefni", href: "/projects" },
+  { name: "tæki og tól", href: "/tools" },
+  ...(posts.length > 0 ? [{ name: "færslur", href: "/posts" }] : []),
   // { name: "Uppfærslusaga", href: "/changelog/" },
 ];
 

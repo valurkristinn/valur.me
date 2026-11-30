@@ -6,7 +6,7 @@ import Layout from "../layouts/Layout.astro";
   <div class="container">
     <h1>404</h1>
     <p>Það lítur út fyrir að þessi síða sé ekki til</p>
-    <p>prófaðu að smella á þennan kassa</p>
+    <p>prófaðu að draga þennan kassa til og frá</p>
   </div>
 
   <div id="cube"></div>
@@ -17,6 +17,7 @@ import Layout from "../layouts/Layout.astro";
     width: 40px;
     height: 40px;
     background-color: var(--color-main);
+    touch-action: none;
   }
 
   .container {
@@ -43,7 +44,7 @@ import Layout from "../layouts/Layout.astro";
     const bounce = -0.16;
     const pull = 0.2;
     const maxStep = 5;
-    const size = 40;
+    const size = cube.offsetWidth;
 
     // state
     let x_mouse = 0,
@@ -106,22 +107,22 @@ import Layout from "../layouts/Layout.astro";
       y_mouse = e.clientY;
     };
 
-    document.addEventListener("mousemove", trackMouse);
-    document.addEventListener("mousedown", trackMouse);
+    document.addEventListener("pointermove", trackMouse);
+    document.addEventListener("pointerdown", trackMouse);
 
     window.addEventListener("resize", updateBounds);
 
-    cube.addEventListener("mousedown", (e) => {
+    cube.addEventListener("pointerdown", (e) => {
       e.preventDefault();
       isDragging = true;
     });
 
-    document.addEventListener("mouseup", () => {
+    document.addEventListener("pointerup", () => {
       isDragging = false;
       if (touching) vx = vy = 0;
     });
 
-    cube.addEventListener("mousedown", () => setInterval(cycle, interval), {
+    cube.addEventListener("pointerdown", () => setInterval(cycle, interval), {
       once: true,
     });
 
