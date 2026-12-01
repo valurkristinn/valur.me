@@ -22,11 +22,15 @@ import Layout from "../layouts/Layout.astro";
     --hit-pad: 20px;
   }
 
-  /* invisible click area, grows with speed (--hit set from js) */
+  /* invisible click area, grows with speed */
   #cube::before {
     content: "";
     position: absolute;
     inset: calc(-1 * (var(--hit-pad) + var(--hit, 0px)));
+  }
+
+  :global(html) {
+    overflow: hidden;
   }
 
   .container {
@@ -54,6 +58,7 @@ import Layout from "../layouts/Layout.astro";
     const pull = 0.2;
     const maxStep = 5;
     const hitScale = 2.2;
+    const maxSpeed = 200;
     const size = cube.offsetWidth;
 
     // state
@@ -154,6 +159,12 @@ import Layout from "../layouts/Layout.astro";
       vy += g / fps;
       vx *= damping;
       vy *= damping;
+
+      const speed = Math.hypot(vx, vy);
+      if (speed > maxSpeed) {
+        vx *= maxSpeed / speed;
+        vy *= maxSpeed / speed;
+      }
 
       const steps = Math.ceil(Math.max(Math.abs(vx), Math.abs(vy)) / maxStep);
       for (let i = 0; i < steps; i++) {
