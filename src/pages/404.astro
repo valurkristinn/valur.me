@@ -18,6 +18,15 @@ import Layout from "../layouts/Layout.astro";
     height: 40px;
     background-color: var(--color-main);
     touch-action: none;
+    position: relative;
+    --hit-pad: 20px;
+  }
+
+  /* invisible click area, grows with speed (--hit set from js) */
+  #cube::before {
+    content: "";
+    position: absolute;
+    inset: calc(-1 * (var(--hit-pad) + var(--hit, 0px)));
   }
 
   .container {
@@ -41,9 +50,10 @@ import Layout from "../layouts/Layout.astro";
     const g = 9.8;
     const friction = 0.96;
     const damping = 0.995;
-    const bounce = -0.16;
+    const bounce = -0.2;
     const pull = 0.2;
     const maxStep = 5;
+    const hitScale = 2.2;
     const size = cube.offsetWidth;
 
     // state
@@ -58,7 +68,8 @@ import Layout from "../layouts/Layout.astro";
     let dx = 0,
       dy = 0;
     let isDragging = true;
-    let touching = false;
+    let touchingX = false,
+      touchingY = false;
 
     const clamp = (v: number, min: number, max: number) =>
       Math.min(max, Math.max(min, v));
@@ -87,15 +98,16 @@ import Layout from "../layouts/Layout.astro";
         -y_min + y < box.bottom;
 
       if (!hits(dx, dy)) return;
-      touching = true;
       const rebound = isDragging ? 0 : bounce;
 
       if (hits(dx, dy - sy)) {
+        touchingX = true;
         dx = resolve(dx, sx, box.left, box.right, x_min);
         vx *= rebound;
       }
 
       if (hits(dx, dy)) {
+        touchingY = true;
         dy = resolve(dy, sy, box.top, box.bottom, y_min);
         vy *= rebound;
         if (sy > 0) vx *= friction;
@@ -117,17 +129,21 @@ import Layout from "../layouts/Layout.astro";
       isDragging = true;
     });
 
-    document.addEventListener("pointerup", () => {
+    const release = () => {
       isDragging = false;
-      if (touching) vx = vy = 0;
-    });
+      if (touchingX) vx = 0;
+      if (touchingY) vy = 0;
+    };
+
+    document.addEventListener("pointerup", release);
+    document.addEventListener("pointercancel", release);
 
     cube.addEventListener("pointerdown", () => setInterval(cycle, interval), {
       once: true,
     });
 
     const cycle = () => {
-      touching = false;
+      touchingX = touchingY = false;
       if (isDragging) {
         const cx = -x_min + dx + size / 2;
         const cy = -y_min + dy + size / 2;
@@ -156,6 +172,7 @@ import Layout from "../layouts/Layout.astro";
       dy = clamp(dy, y_min, y_max);
 
       cube.style.transform = `translate(${dx}px, ${dy}px)`;
+      cube.style.setProperty("--hit", `${Math.hypot(vx, vy) * hitScale}px`);
     };
 
     updateBounds();
