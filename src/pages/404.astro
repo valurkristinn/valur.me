@@ -6,7 +6,7 @@ import Layout from "../layouts/Layout.astro";
   <div class="container">
     <h1>404</h1>
     <p>Það lítur út fyrir að þessi síða sé ekki til</p>
-    <p>prófaðu að draga þennan kassa til og frá</p>
+    <p>hérna er kassi sem hægt er að draga til og frá</p>
   </div>
 
   <div id="cube"></div>
@@ -55,6 +55,7 @@ import Layout from "../layouts/Layout.astro";
     const friction = 0.96;
     const damping = 0.995;
     const bounce = -0.2;
+    const releaseBounce = -0.08;
     const pull = 0.2;
     const maxStep = 5;
     const hitScale = 2.2;
@@ -86,6 +87,11 @@ import Layout from "../layouts/Layout.astro";
       far: number,
       min: number,
     ) => (isDragging ? (step > 0 ? near - size + min : far + min) : pos - step);
+
+    const pullToPointer = () => [
+      (x_mouse - (-x_min + dx + size / 2)) * pull,
+      (y_mouse - (-y_min + dy + size / 2)) * pull,
+    ];
 
     const updateBounds = () => {
       const r = cube.getBoundingClientRect();
@@ -136,8 +142,9 @@ import Layout from "../layouts/Layout.astro";
 
     const release = () => {
       isDragging = false;
-      if (touchingX) vx = 0;
-      if (touchingY) vy = 0;
+      const [px, py] = pullToPointer();
+      if (touchingX) vx = px * releaseBounce;
+      if (touchingY) vy = py * releaseBounce;
     };
 
     document.addEventListener("pointerup", release);
@@ -149,12 +156,7 @@ import Layout from "../layouts/Layout.astro";
 
     const cycle = () => {
       touchingX = touchingY = false;
-      if (isDragging) {
-        const cx = -x_min + dx + size / 2;
-        const cy = -y_min + dy + size / 2;
-        vx = (x_mouse - cx) * pull;
-        vy = (y_mouse - cy) * pull;
-      }
+      if (isDragging) [vx, vy] = pullToPointer();
 
       vy += g / fps;
       vx *= damping;
