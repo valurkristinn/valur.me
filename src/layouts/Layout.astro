@@ -54,6 +54,8 @@ const title = index > 0 ? navItems[index].name : "valur";
     <Footer />
 
     <script>
+      const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
       const startVideos = () => {
         const videos = document.querySelectorAll("video");
 
@@ -67,7 +69,7 @@ const title = index > 0 ? navItems[index].name : "valur";
             "canplay",
             () => {
               setTimeout(() => {
-                v.play();
+                if (!reducedMotion.matches) v.play();
               }, 100);
             },
             { once: true },
@@ -76,7 +78,7 @@ const title = index > 0 ? navItems[index].name : "valur";
           const toggle = () => (v.paused ? v.play() : v.pause());
 
           v.tabIndex = 0;
-          v.ariaLabel = "play/pause";
+          v.ariaLabel = "spila/gera hlé";
           v.addEventListener("click", toggle);
           v.addEventListener("keydown", (e) => {
             if (e.key === "Enter" || e.key === " ") {

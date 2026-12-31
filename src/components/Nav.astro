@@ -5,7 +5,7 @@ const { navItems, index } = Astro.props;
 <nav>
   {
   navItems.map((navItem, i) => (
-      <a href={navItem.href} data-active={index === i || undefined}>
+      <a href={navItem.href} aria-current={index === i ? "page" : undefined}>
         {navItem.name}
       </a>
     ))

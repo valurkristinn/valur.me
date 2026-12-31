@@ -65,3 +65,9 @@ const image = !isVideo && content ? images[`../assets/${content}`]?.default : un
     )
   }
 </article>
+
+<style>
+  small:has(+ small) {
+    margin-bottom: var(--space-tiny);
+  }
+</style>

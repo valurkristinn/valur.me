@@ -11,7 +11,7 @@
   --color-main: black;
   --color-sub: #6e6e6e;
   --color-accent: #0000ee;
-  --color-comp: #ee0077;
+  --color-comp: #e00070;
   --space-tiny: 0.25rem;
   --space-sm: 0.5rem;
   --space: 1rem;
@@ -91,7 +91,7 @@ nav,
 
 a:hover,
 button:hover,
-nav a[data-active],
+nav a[aria-current],
 button[aria-pressed="true"] {
   color: var(--color-comp);
 }
@@ -107,6 +107,5 @@ img {
 }
 
 video {
-  aspect-ratio: 16 / 9;
-  min-height: var(--media-height);
+  aspect-ratio: auto 4 / 5;
 }
