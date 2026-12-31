@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Noto Sans";
+  src: url("/fonts/noto-sans-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --color-bg: white;
   --color-main: black;
@@ -24,6 +32,7 @@ body {
   max-width: 38rem;
   margin: 0 auto 15vh;
   padding: 0 var(--space);
+  font-family: "Noto Sans", sans-serif;
   color: var(--color-main);
   background: var(--color-bg);
 }
