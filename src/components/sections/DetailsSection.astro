@@ -18,8 +18,10 @@ const frameworks = data.skills.technical[1].split(":")[1];
     <small>{frameworks}</small>
   </section>
 
-  <button type="button" aria-pressed="true">reynsla</button>
-  <button type="button" aria-pressed="false">menntun</button>
+  <div class="tabs">
+    <button type="button" aria-pressed="true">reynsla</button>
+    <button type="button" aria-pressed="false">menntun</button>
+  </div>
   <section>
     {
       data.experience.map((e) => (
@@ -49,7 +51,7 @@ const frameworks = data.skills.technical[1].split(":")[1];
 
 <script>
   const buttons = document.querySelectorAll("button");
-  const tabs = document.querySelectorAll<HTMLElement>("button ~ section");
+  const tabs = document.querySelectorAll<HTMLElement>(".tabs ~ section");
 
   let lastClicked = buttons[0];
 
